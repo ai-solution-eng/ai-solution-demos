@@ -1831,3 +1831,265 @@
             opacity: 0.85;
             min-width: 110px;
         }
+
+        /* ---- Floating subtitles (Document PiP window + subtitles.html popup) ----
+           Both surfaces copy this stylesheet, so .pair / .pair-copy.translation /
+           .is-pending come over unchanged; only the colors are overridden here
+           because the floating window keeps a DARK backdrop in both themes. */
+        .float-subtitles-btn {
+            margin-left: auto;
+            padding: 10px 16px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .subtitles-page {
+            padding: 0;
+            margin: 0;
+            overflow: hidden;
+            background: #04070b;
+        }
+
+        #subtitleRoot.subtitle-overlay {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            gap: 10px;
+            padding: 12px 14px 14px;
+            overflow: hidden;
+            color: #f5f7fa;
+            background: linear-gradient(180deg, rgba(4, 7, 11, 0.72) 0%, rgba(4, 7, 11, 0.96) 62%);
+            font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+
+        .overlay-recording-banner {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            flex: 0 0 auto;
+            min-height: 26px;
+            padding: 4px 10px;
+            border-radius: 8px;
+            background: var(--recording-banner-bg);
+            color: #0f1115;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            animation: recordingPulse 1.4s ease-in-out infinite;
+        }
+
+        .overlay-recording-banner.is-visible {
+            display: flex;
+        }
+
+        .overlay-card {
+            flex: 1 1 auto;
+            min-height: 0;
+            overflow-y: auto;
+            overflow-x: hidden;
+            scrollbar-width: thin;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #subtitleRoot .overlay-card > .pair,
+        #subtitleRoot .overlay-card > .overlay-notice {
+            margin-top: auto;
+        }
+
+        #subtitleRoot .pair {
+            padding: 12px 14px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(10, 17, 25, 0.86);
+            box-shadow: none;
+        }
+
+        #subtitleRoot .pair.latest {
+            border-color: rgba(0, 199, 129, 0.38);
+            background: linear-gradient(180deg, rgba(0, 199, 129, 0.14), rgba(8, 20, 17, 0.9));
+        }
+
+        #subtitleRoot .pair-meta {
+            margin-bottom: 8px;
+            gap: 6px;
+        }
+
+        #subtitleRoot .pair-label,
+        #subtitleRoot .lang-chip,
+        #subtitleRoot .status-chip {
+            min-height: 22px;
+            padding: 0 8px;
+            font-size: 10px;
+            border-color: rgba(255, 255, 255, 0.16);
+            background: rgba(255, 255, 255, 0.06);
+            color: rgba(245, 247, 250, 0.72);
+        }
+
+        #subtitleRoot .lang-chip {
+            color: #f5f7fa;
+        }
+
+        #subtitleRoot .pair-original-label,
+        #subtitleRoot .pair-translation-label {
+            margin-bottom: 4px;
+            font-size: 10px;
+            color: rgba(245, 247, 250, 0.45);
+        }
+
+        #subtitleRoot .pair-copy.original {
+            margin-bottom: 10px;
+            font-size: 14px;
+            line-height: 1.42;
+            color: rgba(245, 247, 250, 0.72);
+        }
+
+        /* The translation is the thing read at a glance from across a room. */
+        #subtitleRoot .pair-copy.translation {
+            font-size: clamp(20px, 4.4vw, 30px);
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: -0.01em;
+            color: #ffffff;
+        }
+
+        #subtitleRoot .pair .pair-copy.translation.is-pending {
+            color: rgba(245, 247, 250, 0.6);
+        }
+
+        .overlay-notice {
+            margin: 0 0 6px;
+            font-size: 16px;
+            font-weight: 700;
+            color: rgba(245, 247, 250, 0.9);
+        }
+
+        .overlay-hint {
+            margin: 0;
+            font-size: 13px;
+            line-height: 1.45;
+            color: rgba(245, 247, 250, 0.6);
+        }
+
+        .overlay-status {
+            flex: 0 0 auto;
+            align-self: flex-end;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: rgba(245, 247, 250, 0.45);
+        }
+
+        /* Translation-only toggle: hides the original transcript so the
+           translation gets the freed room. Small pill in the top-right — the
+           recording banner sits at the bottom, so the two never overlap. */
+        #subtitleRoot .overlay-toggle {
+            align-self: flex-end;
+            flex: 0 0 auto;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            min-height: 24px;
+            padding: 0 10px;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 999px;
+            background: rgba(10, 17, 25, 0.72);
+            color: rgba(245, 247, 250, 0.72);
+            font: inherit;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            white-space: nowrap;
+            cursor: pointer;
+            opacity: 0.6;
+            transition: opacity 120ms ease, color 120ms ease, border-color 120ms ease;
+        }
+
+        #subtitleRoot .overlay-toggle.is-off {
+            opacity: 1;
+            color: #00c781;
+            border-color: rgba(0, 199, 129, 0.55);
+            background: rgba(0, 199, 129, 0.12);
+        }
+
+        #subtitleRoot .overlay-toggle:hover,
+        #subtitleRoot .overlay-toggle:focus-visible {
+            opacity: 1;
+            color: #f5f7fa;
+            border-color: rgba(0, 199, 129, 0.5);
+            outline: 2px solid rgba(0, 199, 129, 0.4);
+            outline-offset: 2px;
+        }
+
+        /* Interaction feedback must survive the active state too: .is-off is
+           declared above this rule, so :hover/:focus-visible win here. */
+        #subtitleRoot .overlay-toggle.is-off:hover,
+        #subtitleRoot .overlay-toggle.is-off:focus-visible {
+            color: #f5f7fa;
+            border-color: rgba(0, 199, 129, 0.8);
+        }
+
+        #subtitleRoot .overlay-toggle-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: currentColor;
+        }
+
+        /* Translation-only mode: drop the original side, keep the meta row
+           (language chips / status / turn) and give the translation the room. */
+        #subtitleRoot.is-translation-only .pair-original-label,
+        #subtitleRoot.is-translation-only .pair-copy.original,
+        #subtitleRoot.is-translation-only .pair-translation-label {
+            display: none;
+        }
+
+        /* Translation-only: the window belongs to the translation. Drop the
+           card chrome, fill the card box with the text, and let overlay.js
+           fit the font size to the available height (CSS clamp is only the
+           starting point / no-JS fallback). */
+        #subtitleRoot.is-translation-only .overlay-card {
+            justify-content: center;
+            padding: 0;
+        }
+
+        #subtitleRoot.is-translation-only .overlay-card > .pair {
+            flex: 1 1 auto;
+            min-height: 0;
+            margin-top: 0;
+            padding: 2px 4px;
+            border: none;
+            border-radius: 0;
+            background: none;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        #subtitleRoot.is-translation-only .pair-meta {
+            margin-bottom: 6px;
+        }
+
+        #subtitleRoot.is-translation-only .pair-copy.translation {
+            margin: 0;
+            text-align: center;
+            line-height: 1.16;
+            letter-spacing: 0;
+            font-size: clamp(20px, 4.6vw, 44px);
+            overflow-wrap: anywhere;
+        }
+
+        @media (max-width: 1080px) {
+            .float-subtitles-btn {
+                margin-left: 0;
+            }
+        }

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <title>Live subtitles</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="./logo.jpg" type="image/jpeg" />
+    <script>
+        (function () {
+            try {
+                var stored = localStorage.getItem("rt-theme");
+                var theme = stored || (window.matchMedia &&
+                    window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+                document.documentElement.dataset.theme = theme;
+            } catch (e) {
+                document.documentElement.dataset.theme = "dark";
+            }
+        })();
+    </script>
+    <link rel="stylesheet" href="./frontend/styles/presenter.css" />
+</head>
+
+<body class="subtitles-page">
+    <!-- Read-only subtitle surface: BroadcastChannel subscriber only. -->
+    <div id="subtitleRoot" class="subtitle-overlay">
+        <button id="subtitleToggleBtn" class="overlay-toggle" type="button" aria-pressed="false"
+            title="Hide the original transcript">
+            <span class="overlay-toggle-dot"></span>
+            <span id="subtitleToggleLabel">Translation only</span>
+        </button>
+        <div id="subtitleBanner" class="overlay-recording-banner">conversation recording in progress</div>
+        <div id="subtitleCard" class="overlay-card">
+            <p class="overlay-notice">Waiting for the presenter…</p>
+        </div>
+        <div id="subtitleStatus" class="overlay-status">Connecting…</div>
+    </div>
+
+    <!-- PresenterApp stub: shared.isLanguageSwitchPending() reads
+         window.AttendeeApp || window.PresenterApp of THIS window. Defined
+         before the shared scripts load so buildLiveCard always resolves it. -->
+    <script>
+        window.PresenterApp = { state: { langSwitchPending: false } };
+    </script>
+    <script src="./frontend/scripts/shared.js"></script>
+    <script src="./frontend/scripts/shared-transcript.js"></script>
+    <script src="./frontend/scripts/subtitles-page.js"></script>
+</body>
+
+</html>

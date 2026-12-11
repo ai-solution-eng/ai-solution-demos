@@ -163,6 +163,7 @@
     }
 
     window.RealtimeTranslationTranscript = Object.freeze({
+        buildLiveCard,
         buildParallelCsv,
         buildTranscriptText,
         finalizedTranscriptItems,

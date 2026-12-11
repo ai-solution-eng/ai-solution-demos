@@ -9,6 +9,7 @@
         recordBtn: document.getElementById("recordBtn"),
         micSelect: document.getElementById("micSelect"),
         swapBtn: document.getElementById("swapBtn"),
+        floatSubtitlesBtn: document.getElementById("floatSubtitlesBtn"),
         srcLangEl: document.getElementById("srcLang"),
         tgtLangEl: document.getElementById("tgtLang"),
         srcLangFieldEl: document.getElementById("srcLangField"),

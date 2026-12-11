@@ -89,7 +89,7 @@ images:
   frontend:
     repository: "ghcr.io/ai-solution-eng/realtime-voice-translation-fe"
     pullPolicy: "Always"
-    tag: "0.7.0"
+    tag: "0.9.1"
 
 resources:
   backend:
