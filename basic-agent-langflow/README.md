@@ -40,8 +40,8 @@ Recordings:
 1. [Install Langflow within a PCAI environment using the following chart](https://github.com/ai-solution-eng/frameworks/tree/main/langflow)
 2. [Follow these instructions to install the helm chart](https://support.hpe.com/hpesc/public/docDisplay?docId=a00aie16hen_us&docLocale=en_US&page=ManageClusters/importing-applications.html)
 
-**Note:** The latest workflow version (i.e. `langflow-agent-v1-4.json` and `langflow-agent-v1-5.json`) were tested in Langflow version `1.7.3`. Please consider installing this version to avoid conflicts or issues with it in older/newer versions.
-The latest workflow `langflow-agent-v1-5.json` uses the ezPrestoMCP sever which is a feature in AIE 1.12 and above.
+**Note:** The workflow versions (i.e. `langflow-agent-v1-4.json` and `langflow-agent-v1-5.json`) were tested in Langflow version `1.7.3`. Please consider installing this version to avoid conflicts or issues with it in older/newer versions. The versions `langflow-agent-v1-6-passport-localvectordb-mcp.json` and `langflow-agent-v1-12-mcp-token-refresh.json` were tested in Langflow version `1.10`.
+The latest workflows `langflow-agent-v1-5.json`, `langflow-agent-v1-6-passport-localvectordb-mcp.json`, `langflow-agent-v1-12-mcp-token-refresh.json` use the ezPrestoMCP sever which is a feature in AIE 1.12 and above.
 ---
 ## How the flow works
 
@@ -73,7 +73,7 @@ flowchart LR
 |---|---|
 | AI Essentials **1.12 or above** | Required for the ezPresto MCP server |
 | **Qdrant** | [Qdrant chart](https://github.com/ai-solution-eng/frameworks/tree/main/qdrant) |
-| **Langflow 1.10.0** | [Langflow chart](https://github.com/ai-solution-eng/frameworks/tree/main/langflow). The flow was tested on 1.10.0; other versions may differ. |
+| **Langflow 1.10.0** | [Langflow chart](https://github.com/ai-solution-eng/frameworks/tree/main/langflow). The recent flows were tested on 1.10.0; refer to the note in the section [Langflow Installation in PCAI](#langflow-installation-in-pcai) to check your options. Other versions may differ. |
 | `kubectl` with admin access | Only needed once, to read the `ua` client secret |
 
 Install the charts with the [Import Applications procedure](https://support.hpe.com/hpesc/public/docDisplay?docId=a00aie16hen_us&docLocale=en_US&page=ManageClusters/importing-applications.html).
